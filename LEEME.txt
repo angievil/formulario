@@ -1,0 +1,29 @@
+FORMULARIO - CAMPAÑAS GANADORAS 2027
+=====================================
+
+Archivos
+--------
+- formulario.html : página completa (HTML + CSS + JS en un solo archivo, sin dependencias de build).
+- servidor.ps1    : servidor local mínimo en PowerShell (sirve formulario.html en http://localhost:8080).
+
+Cómo verlo
+----------
+Opción 1: abrir formulario.html directamente en el navegador.
+Opción 2: en esta carpeta ejecutar
+    powershell -ExecutionPolicy Bypass -File servidor.ps1
+  y abrir http://localhost:8080/  (Ctrl+C para detener).
+
+Recursos externos
+-----------------
+- Flyer: https://gobernatech.com/img/campanas-2027-flyer.webp?v=2
+- Fuentes: Google Fonts (Montserrat, Catamaran).
+
+Pendiente
+---------
+- El envío NO guarda ni manda datos: el submit hace preventDefault() y solo muestra
+  la pantalla de confirmación. Falta conectar un backend (API, Sheets, CRM, etc.).
+  Campos del form (name): nombre, pais, cargo, jurisdiccion, telefono, email.
+  Nota: el value del select "pais" es el prefijo telefónico (+51, +52...); para
+  guardar el nombre del país usar el texto de la opción seleccionada.
+- Cuenta regresiva y enlace de Google Calendar: 28/12/2026 16:00 hora de Perú (UTC-5),
+  duración asumida de 2 horas. Ajustar si la zona horaria/duración es otra.

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campañas Ganadoras 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Catamaran:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1022;
+    --card: #0f1830;
+    --input: #0b1326;
+    --line: #243152;
+    --text: #e8ecf5;
+    --muted: #9aa5c0;
+    --gold: #d1ad72;
+    --gold-2: #e6c88f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Catamaran", system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(ellipse at 20% 0%, #16224a 0%, var(--bg) 55%) fixed, var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* Fondo de estrellas animado */
+  .stars, .stars::after {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 70%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 15%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 75% 55%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 85%, #fff8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 45% 90%, #e6c88f88 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 10%, #e6c88f88 50%, transparent 51%);
+    background-size: 380px 380px;
+    animation: drift 120s linear infinite;
+  }
+  .stars::after { content: ""; background-size: 520px 520px; animation-duration: 200s; opacity: .7; }
+  @keyframes drift { to { background-position: 0 -1000px; } }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1280px; margin: 0 auto; padding: 40px 24px 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+  }
+
+  /* Columna izquierda */
+  .flyer {
+    width: 100%; display: block; border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    background: #12204a; min-height: 300px;
+  }
+  .countdown {
+    margin-top: 20px; padding: 18px; border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line); text-align: center;
+  }
+  .countdown h3 {
+    margin: 0 0 12px; font: 700 .8rem "Montserrat", sans-serif;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  }
+  .timer { display: flex; justify-content: center; gap: 12px; }
+  .unit {
+    min-width: 76px; padding: 10px 6px; border-radius: 12px;
+    background: var(--input); border: 1px solid var(--line);
+  }
+  .unit b { display: block; font: 800 2rem "Montserrat", sans-serif; color: var(--gold-2); line-height: 1.1; }
+  .unit span { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .countdown small { display: block; margin-top: 10px; color: var(--muted); font-size: .8rem; }
+
+  /* Tarjeta del formulario */
+  .card {
+    background: linear-gradient(180deg, #111b36 0%, var(--card) 100%);
+    border: 1px solid var(--line); border-radius: 28px; padding: 48px 52px 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .card h2 { margin: 0; font: 800 2.3rem "Montserrat", sans-serif; }
+  .card .sub { margin: 4px 0 28px; font-size: 1.15rem; color: #cfd6e6; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .full { grid-column: 1 / -1; }
+  .field { margin-bottom: 18px; }
+  label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 1rem; }
+  input, select {
+    width: 100%; height: 62px; padding: 0 18px;
+    background: var(--input); color: var(--text);
+    border: 1px solid var(--line); border-radius: 12px;
+    font: 500 1.1rem "Catamaran", sans-serif;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder { color: #7f8aa6; }
+  input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(209,173,114,.18); }
+  select {
+    appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cfd6e6' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 18px center;
+  }
+  select:invalid { color: #7f8aa6; }
+  select option { color: var(--text); background: var(--card); }
+
+  button {
+    width: 100%; height: 70px; margin-top: 10px; border: 0; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #13182b; font: 800 1.15rem "Montserrat", sans-serif; letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(209,173,114,.25);
+    transition: transform .15s, box-shadow .15s, filter .15s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(209,173,114,.35); filter: brightness(1.05); }
+  button:disabled { opacity: .7; cursor: wait; transform: none; }
+  .legal { text-align: center; color: var(--muted); font-size: .95rem; margin: 18px 0 0; }
+
+  /* Estado de éxito */
+  .success { display: none; text-align: center; padding: 30px 0 10px; }
+  .success .check {
+    width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 2.6rem; color: #13182b;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    animation: pop .5s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .success h2 { margin-bottom: 8px; }
+  .success p { color: #cfd6e6; font-size: 1.15rem; margin: 0 0 26px; }
+  .cal {
+    display: inline-block; padding: 14px 26px; border-radius: 10px; text-decoration: none;
+    border: 1px solid var(--gold); color: var(--gold-2);
+    font: 700 .95rem "Montserrat", sans-serif; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cal:hover { background: rgba(209,173,114,.1); }
+
+  footer { position: relative; z-index: 1; text-align: center; padding: 24px; color: var(--muted); font-size: .9rem; }
+  footer a { color: inherit; }
+
+  /* Confeti */
+  .confetti { position: fixed; top: -12px; width: 8px; height: 14px; z-index: 10; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 20px; }
+    .card { padding: 32px 22px 26px; border-radius: 22px; }
+    .card h2 { font-size: 1.9rem; }
+    .grid { grid-template-columns: 1fr; }
+    .unit { min-width: 64px; }
+    .unit b { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<main class="wrap">
+  <!-- Columna izquierda: flyer + cuenta regresiva -->
+  <aside>
+    <img class="flyer" src="https://gobernatech.com/img/campanas-2027-flyer.webp?v=2"
+         alt="Campañas Ganadoras 2027. Conoce las herramientas para asegurar la victoria. Lunes 28 de diciembre, 4:00 PM, modalidad virtual por Zoom.">
+    <div class="countdown">
+      <h3>El evento comienza en</h3>
+      <div class="timer">
+        <div class="unit"><b id="d">00</b><span>Días</span></div>
+        <div class="unit"><b id="h">00</b><span>Horas</span></div>
+        <div class="unit"><b id="m">00</b><span>Min</span></div>
+        <div class="unit"><b id="s">00</b><span>Seg</span></div>
+      </div>
+      <small>Lunes 28 de diciembre · 4:00 PM (hora de Perú) · Zoom</small>
+    </div>
+  </aside>
+
+  <!-- Columna derecha: formulario -->
+  <section class="card">
+    <div id="formView">
+      <h2>Inscríbete</h2>
+      <p class="sub">Déjanos tus datos y te enviamos el enlace de Zoom.</p>
+
+      <form id="form" class="grid">
+        <div class="field full">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="pais">País</label>
+          <select id="pais" name="pais" required>
+            <option value="" disabled selected>Elige tu país</option>
+            <option value="+52">México</option>
+            <option value="+502">Guatemala</option>
+            <option value="+51">Perú</option>
+            <option value="+57">Colombia</option>
+            <option value="+593">Ecuador</option>
+            <option value="+591">Bolivia</option>
+            <option value="+56">Chile</option>
+            <option value="+54">Argentina</option>
+            <option value="">Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cargo">Cargo al que postula</label>
+          <input id="cargo" name="cargo" placeholder="Ej.: Alcalde, Diputado" required>
+        </div>
+
+        <div class="field full">
+          <label for="jurisdiccion">Jurisdicción a la que postula</label>
+          <input id="jurisdiccion" name="jurisdiccion" placeholder="Municipio, distrito, estado o región" required>
+        </div>
+
+        <div class="field">
+          <label for="telefono">Número de teléfono</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="full">
+          <button type="submit" id="btn">Quiero inscribirme</button>
+          <p class="legal">Al enviar aceptas ser contactado por el equipo de Goberna Tech.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="success" id="successView">
+      <div class="check">✓</div>
+      <h2>¡Ya estás inscrito, <span id="who"></span>!</h2>
+      <p>Te enviaremos el enlace de Zoom a <b id="mail"></b>.<br>Guarda la fecha para no perdértelo.</p>
+      <a class="cal" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Campa%C3%B1as%20Ganadoras%202027&dates=20261228T210000Z/20261228T230000Z&details=Conoce%20las%20herramientas%20para%20asegurar%20la%20victoria.%20Modalidad%20virtual%20por%20Zoom.&location=Zoom">
+        📅 Agregar a Google Calendar
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>© Goberna Tech · <a href="https://gobernatech.com/">gobernatech.com</a></footer>
+
+<script>
+  // Cuenta regresiva (lunes 28 dic 2026, 4:00 PM hora de Perú, UTC-5)
+  const evento = new Date('2026-12-28T16:00:00-05:00');
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    let ms = Math.max(0, evento - Date.now());
+    const d = Math.floor(ms / 864e5); ms %= 864e5;
+    const h = Math.floor(ms / 36e5);  ms %= 36e5;
+    const m = Math.floor(ms / 6e4);   ms %= 6e4;
+    const s = Math.floor(ms / 1e3);
+    document.getElementById('d').textContent = pad(d);
+    document.getElementById('h').textContent = pad(h);
+    document.getElementById('m').textContent = pad(m);
+    document.getElementById('s').textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Al elegir país, se pone el prefijo telefónico automáticamente
+  const pais = document.getElementById('pais');
+  const tel = document.getElementById('telefono');
+  pais.addEventListener('change', () => {
+    const pref = pais.value;
+    const sinPref = tel.value.replace(/^\+\d+\s*/, '');
+    tel.value = pref ? pref + ' ' + sinPref : sinPref;
+    tel.focus();
+  });
+
+  // Envío (de momento solo muestra la confirmación)
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = document.getElementById('btn');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    setTimeout(() => {
+      document.getElementById('who').textContent = document.getElementById('nombre').value.trim().split(' ')[0];
+      document.getElementById('mail').textContent = document.getElementById('email').value;
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+      confeti();
+    }, 700);
+  });
+
+  function confeti() {
+    const colores = ['#e6c88f', '#d1ad72', '#ffffff', '#3b6fd8'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colores[i % colores.length];
+      c.style.animationDuration = 2 + Math.random() * 2 + 's';
+      c.style.animationDelay = Math.random() * 0.5 + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+</script>
+</body>
+</html>
